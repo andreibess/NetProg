@@ -1,12 +1,12 @@
-CC      = gcc
-CFLAGS  = -Wall -Wextra -O2 -std=c11
-TARGET  = echo_client
-SRC     = echo_client.c
+CXX      = g++
+CXXFLAGS = -Wall -Wextra -O2 -std=c++17
+TARGET   = echo_client
+SRC      = echo_client.cpp
 
 all: $(TARGET)
 
 $(TARGET): $(SRC)
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CXX) $(CXXFLAGS) -o $@ $^
 
 clean:
 	rm -f $(TARGET)
