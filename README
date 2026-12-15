@@ -11,13 +11,9 @@
 
 ## Сборка
 
-```bash
     cd daytime && make
-```
 
-bash```
     cd ../echo && make
-```
 
 ## daytime (UDP)
 
@@ -27,9 +23,7 @@ bash```
 
 Пример:
 
-```bash
     ./daytime_client 172.16.40.1 13 time.nist.gov 13
-```
 
 ## echo (TCP)
 
@@ -37,6 +31,4 @@ bash```
 
 Пример:
 
-```bash
     printf 'test\n' | ./echo_client 172.16.40.1
-```
