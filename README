@@ -13,7 +13,7 @@
 ```bash
     cd daytime && make
 ```
-```bash
+bash```
     cd ../echo && make
 ```
 ## daytime (UDP)
