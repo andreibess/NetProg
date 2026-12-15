@@ -1,29 +1,36 @@
 # NetProg
 
-Практическое задание 3 — клиенты сетевых служб на C.
+Практическое задание 3 — клиенты сетевых служб на C++.
 
 ## Структура
 
-- `daytime/` — клиент UDP daytime (RFC 867, порт 13)
+- `daytime/` — клиент UDP daytime (RFC 867, порт 13), класс `DaytimeClient`
 - `echo/` — клиент TCP echo (RFC 862, порт 7)
 
-В каждом каталоге: `*.c`, `Makefile`, `.gitignore`.
+В каждом каталоге: `*.cpp`, `Makefile`, `.gitignore`.
 
 ## Сборка
-
+```bash
     cd daytime && make
+```
+```bash
     cd ../echo && make
-
+```
 ## daytime (UDP)
 
-    ./daytime_client <host> [port]
-    ./daytime_client 172.16.40.1
+    ./daytime_client <host> <port> [<host> <port> ...]
 
-Вывод: текущая дата и время.
+Класс `DaytimeClient` принимает вектор пар (адрес, порт); метод `run()` опрашивает все адреса и выводит для каждого адрес и полученное время.
 
+Пример:
+```bash
+    ./daytime_client 172.16.40.1 13 time.nist.gov 13
+```
 ## echo (TCP)
 
     ./echo_client <host> [port]
-    printf 'test\n' | ./echo_client 172.16.40.1
 
-Вывод: отправленные строки возвращаются сервером.
+Пример:
+```bash
+    printf 'test\n' | ./echo_client 172.16.40.1
+```
